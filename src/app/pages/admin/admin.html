@@ -1,0 +1,77 @@
+<div class="container py-5">
+  <h2 class="fw-bold mb-5">Admin Dashboard</h2>
+
+  <!-- Stats Cards -->
+  <div class="row mb-5">
+    <div class="col-md-3 mb-4">
+      <div class="card dashboard-card bg-primary text-white">
+        <div class="card-body">
+          <h5>Total Orders</h5>
+
+          <h2>{{ totalOrders }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+      <div class="card dashboard-card bg-success text-white">
+        <div class="card-body">
+          <h5>Total Revenue</h5>
+
+          <h2>₹ {{ totalRevenue }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+      <div class="card dashboard-card bg-warning text-dark">
+        <div class="card-body">
+          <h5>Total Products</h5>
+
+          <h2>{{ totalProducts }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+      <div class="card dashboard-card bg-dark text-white">
+        <div class="card-body">
+          <h5>Total Users</h5>
+
+          <h2>{{ totalUsers }}</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Orders -->
+  <div class="card p-4 dashboard-table">
+    <h4 class="mb-4">Recent Orders</h4>
+
+    <div class="table-responsive">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Customer</th>
+            <th>Total</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let order of recentOrders">
+            <td>
+              {{ order.customer.fullName }}
+            </td>
+
+            <td>₹ {{ order.total }}</td>
+
+            <td>
+              {{ order.orderDate | date: 'medium' }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

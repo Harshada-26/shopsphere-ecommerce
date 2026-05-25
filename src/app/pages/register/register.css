@@ -1,0 +1,38 @@
+.card {
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  background: white;
+  transition: 0.3s;
+}
+
+.page-title {
+  font-weight: bold;
+  color: #212529;
+}
+
+/* DARK MODE */
+
+.dark-mode .card {
+  background: #1e1e1e;
+  color: white;
+  border: 1px solid #333;
+}
+
+.dark-mode .page-title {
+  color: white;
+}
+
+.dark-mode .form-control {
+  background: #2a2a2a;
+  color: white;
+  border: 1px solid #555;
+}
+
+.dark-mode .form-control::placeholder {
+  color: #bbbbbb;
+}
+
+.dark-mode label {
+  color: white;
+}

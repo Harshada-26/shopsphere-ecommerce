@@ -1,0 +1,57 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4">
+  <a class="navbar-brand fw-bold text-warning"> CartVerse </a>
+
+  <button
+    class="navbar-toggler"
+    type="button"
+    data-bs-toggle="collapse"
+    data-bs-target="#navbarNav"
+  >
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="navbarNav">
+    <ul class="navbar-nav ms-auto align-items-center">
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/"> Home </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/products"> Products </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/wishlist"> Wishlist </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/cart"> Cart </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/orders"> Orders </a>
+      </li>
+
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/admin"> Admin </a>
+      </li>
+
+      <!-- Login -->
+      <li class="nav-item">
+        <a class="btn btn-outline-light ms-2" routerLink="/login"> Login </a>
+      </li>
+
+      <!-- Register -->
+      <li class="nav-item">
+        <a class="btn btn-warning ms-2" routerLink="/register"> Register </a>
+      </li>
+
+      <!-- Dark Mode -->
+      <li class="nav-item">
+        <button class="btn btn-secondary ms-2" (click)="toggleTheme()">
+          {{ darkMode ? '☀️' : '🌙' }}
+        </button>
+      </li>
+    </ul>
+  </div>
+</nav>

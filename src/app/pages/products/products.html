@@ -1,0 +1,56 @@
+<div class="container py-5">
+  <h2 class="text-center mb-5 fw-bold">Trending Products</h2>
+
+  <!-- Search & Filter -->
+  <div class="row mb-4">
+    <div class="col-md-8 mb-3">
+      <input
+        type="text"
+        class="form-control search-box"
+        placeholder="Search products..."
+        [(ngModel)]="searchText"
+      />
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <select class="form-select search-box" [(ngModel)]="selectedCategory">
+        <option *ngFor="let category of categories" [value]="category">
+          {{ category }}
+        </option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Products -->
+  <div class="row">
+    <div class="col-md-3 mb-4" *ngFor="let product of filteredProducts">
+      <div class="card product-card h-100">
+        <img [src]="product.image" class="card-img-top product-image" alt="product" />
+
+        <div class="card-body d-flex flex-column">
+          <span class="badge bg-primary mb-2">
+            {{ product.category }}
+          </span>
+
+          <h5 class="card-title">
+            {{ product.name }}
+          </h5>
+
+          <p class="card-text text-muted">
+            {{ product.description }}
+          </p>
+
+          <h4 class="text-primary mb-3">₹ {{ product.price }}</h4>
+
+          <div class="d-grid gap-2 mt-auto">
+            <button class="btn btn-warning" (click)="addToCart(product)">Add to Cart</button>
+
+            <button class="btn btn-outline-danger" (click)="addToWishlist(product)">
+              ❤️ Wishlist
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

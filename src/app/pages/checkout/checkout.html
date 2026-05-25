@@ -1,0 +1,91 @@
+<div class="container py-5">
+  <div class="row">
+    <!-- Shipping Form -->
+    <div class="col-md-7">
+      <div class="card p-4 checkout-card">
+        <h3 class="mb-4 fw-bold">Shipping Details</h3>
+
+        <form (ngSubmit)="placeOrder()">
+          <div class="mb-3">
+            <label>Full Name</label>
+
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="fullName"
+              name="fullName"
+              required
+            />
+          </div>
+
+          <div class="mb-3">
+            <label>Phone Number</label>
+
+            <input type="text" class="form-control" [(ngModel)]="phone" name="phone" required />
+          </div>
+
+          <div class="mb-3">
+            <label>Address</label>
+
+            <textarea
+              class="form-control"
+              rows="3"
+              [(ngModel)]="address"
+              name="address"
+              required
+            ></textarea>
+          </div>
+
+          <div class="row">
+            <div class="col-md-4 mb-3">
+              <label>City</label>
+
+              <input type="text" class="form-control" [(ngModel)]="city" name="city" required />
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <label>State</label>
+
+              <input type="text" class="form-control" [(ngModel)]="state" name="state" required />
+            </div>
+
+            <div class="col-md-4 mb-3">
+              <label>Pincode</label>
+
+              <input
+                type="text"
+                class="form-control"
+                [(ngModel)]="pincode"
+                name="pincode"
+                required
+              />
+            </div>
+          </div>
+
+          <button class="btn btn-warning w-100 mt-3">Place Order</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="col-md-5">
+      <div class="card p-4 checkout-card">
+        <h3 class="mb-4 fw-bold">Order Summary</h3>
+
+        <div *ngFor="let item of cartItems" class="d-flex justify-content-between mb-3">
+          <div>
+            <h6>{{ item.name }}</h6>
+
+            <small> Qty: {{ item.quantity }} </small>
+          </div>
+
+          <h6>₹ {{ item.price * item.quantity }}</h6>
+        </div>
+
+        <hr />
+
+        <h4 class="fw-bold text-end">Total: ₹ {{ totalPrice }}</h4>
+      </div>
+    </div>
+  </div>
+</div>

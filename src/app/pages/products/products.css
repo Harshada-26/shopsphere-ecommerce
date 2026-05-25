@@ -1,0 +1,21 @@
+.product-card {
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+  transition: 0.3s;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.product-card:hover {
+  transform: translateY(-10px);
+}
+
+.product-image {
+  height: 250px;
+  object-fit: cover;
+}
+
+.search-box {
+  padding: 12px;
+  border-radius: 10px;
+}
